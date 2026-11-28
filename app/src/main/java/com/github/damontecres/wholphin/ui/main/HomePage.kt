@@ -324,6 +324,7 @@ fun HomePage(
                     launchFallback = searchFocus,
                     backdrops = tileBackdrops,
                     onShown = {
+                        viewModel.homeShownAt = android.os.SystemClock.uptimeMillis()
                         viewModel.clearBackdrop() // IvanaFin: no Discover picture behind the tiles
                         // download the next pictures into the image cache now, while Home is showing
                         val preloadUrl: suspend (String) -> Unit = { url ->

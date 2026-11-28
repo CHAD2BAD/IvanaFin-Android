@@ -103,6 +103,9 @@ class HomeViewModel
         private var nextTileBackdrops: Map<java.util.UUID, BaseItem?>? = null
         private var tileBackdropJob: Job? = null
 
+        /** IvanaFin: when Home last came on screen (uptime ms). */
+        var homeShownAt = 0L
+
         /** Home is on screen: make sure a next set is being prepared (first visit: show one now). */
         fun prepareTileBackdrops(
             libraries: List<BaseItem>,
@@ -128,8 +131,12 @@ class HomeViewModel
         /** Home is being left: swap in the prepared set once the screen change has finished. */
         fun swapTileBackdropsAfterLeaving() {
             restoreHomeSelection = true // leaving Home: restore the selection once on return
+            val leftAt = android.os.SystemClock.uptimeMillis()
             viewModelScope.launch {
                 kotlinx.coroutines.delay(800)
+                // back on Home already (a quick Back): don't change the pictures in front of the user -
+                // keep the prepared set for the next time Home is left (user 2026-11-28)
+                if (homeShownAt > leftAt) return@launch
                 swapTileBackdrops()
             }
         }
