@@ -1191,11 +1191,12 @@ fun CollectionFolderViewContent(
                     if (state.isStarWars) {
                         AnimatedVisibility(showHeader) {
                             androidx.compose.foundation.layout.Row(
-                                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.End,
+                                // centred at the top on all clients (user 2026-12-01; was on the right)
+                                horizontalArrangement = androidx.compose.foundation.layout.Arrangement.Center,
                                 modifier =
                                     Modifier
                                         .fillMaxWidth()
-                                        .padding(start = 32.dp, end = 16.dp, bottom = 12.dp),
+                                        .padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                             ) {
                                 SwTimelineButton(
                                     timeline = state.swTimeline,
