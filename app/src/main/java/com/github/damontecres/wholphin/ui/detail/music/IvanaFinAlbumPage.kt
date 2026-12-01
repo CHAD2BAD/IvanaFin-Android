@@ -111,9 +111,21 @@ fun IvanaFinAlbumPage(
     val playlistState by playlistViewModel.playlistState.collectAsState()
     var showContextMenu by remember { mutableStateOf<ContextMenu?>(null) }
     val songMenu = LocalMuSongMenu.current
+    // IvanaFin (round 11): the "..." menu's Go to artist / Go to album stay inside Music (the stock
+    // pages left the Music stack: Back went to Music Home and the mini player was gone)
+    val openArtistNow by androidx.compose.runtime.rememberUpdatedState(onOpenArtist)
+    val openAlbumNow by androidx.compose.runtime.rememberUpdatedState(onOpenAlbum)
     val moreDialogActions =
         remember {
             MusicContextActions(
+                onClickGoToArtist = { id ->
+                    openArtistNow?.invoke(id)
+                        ?: viewModel.navigationManager.navigateTo(Destination.MediaItem(itemId = id, type = BaseItemKind.MUSIC_ARTIST))
+                },
+                onClickGoToAlbum = { id ->
+                    openAlbumNow?.invoke(id)
+                        ?: viewModel.navigationManager.navigateTo(Destination.MediaItem(itemId = id, type = BaseItemKind.MUSIC_ALBUM))
+                },
                 navigateTo = { viewModel.navigationManager.navigateTo(it) },
                 onClickPlay = { index, _ -> viewModel.play(false, index) },
                 onClickPlayNext = { _, song -> viewModel.playNext(song) },

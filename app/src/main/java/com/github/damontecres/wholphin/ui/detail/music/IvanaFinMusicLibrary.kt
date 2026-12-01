@@ -2928,10 +2928,17 @@ private fun NpUpNext(
         menuFor = null
         menuRow.tryRequestFocus()
     }
+    // round 11 (f7): the open menu's first button takes the selection (it stayed on the row with no
+    // way into the buttons - Down dropped focus altogether)
+    val menuPills = remember { FocusRequester() }
     LaunchedEffect(menuFor) {
         if (menuFor != null) {
             delay(30)
             menuView.bringIntoView()
+            repeat(5) {
+                if (runCatching { menuPills.requestFocus(androidx.compose.ui.focus.FocusDirection.Enter) }.getOrDefault(false)) return@LaunchedEffect
+                delay(50)
+            }
         }
     }
     Text("Up next", fontSize = MuType.rowTitle, fontWeight = FontWeight.Bold, color = Color.White, modifier = Modifier.padding(top = 30.dp, bottom = 6.dp))
@@ -2942,7 +2949,8 @@ private fun NpUpNext(
             key(song.id, index) {
               // focus leaving the row and its menu closes the menu; Left/Right on a row stay put
               // (Right jumped up to Repeat and left the menu open - beta round 6, f8)
-              Column(Modifier.onFocusChanged { if (!it.hasFocus && menuFor == song.id) menuFor = null }) {
+              // (focusGroup: hasFocus must cover the menu buttons too, else moving onto them closed the menu)
+              Column(Modifier.onFocusChanged { if (!it.hasFocus && menuFor == song.id) menuFor = null }.focusGroup()) {
                 MuTrackRow(
                     number = "",
                     title = song.title ?: "",
@@ -2968,7 +2976,9 @@ private fun NpUpNext(
                         modifier =
                             Modifier
                                 .bringIntoViewRequester(menuView)
-                                .padding(start = 84.dp, top = 2.dp, bottom = 8.dp),
+                                .padding(start = 84.dp, top = 2.dp, bottom = 8.dp)
+                                .focusRequester(menuPills)
+                                .focusGroup(),
                     ) {
                         val first = next.first().first == index
                         val last = next.last().first == index
