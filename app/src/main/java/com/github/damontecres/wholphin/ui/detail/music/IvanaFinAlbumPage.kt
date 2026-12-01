@@ -120,11 +120,11 @@ fun IvanaFinAlbumPage(
             MusicContextActions(
                 onClickGoToArtist = { id ->
                     openArtistNow?.invoke(id)
-                        ?: viewModel.navigationManager.navigateTo(Destination.MediaItem(itemId = id, type = BaseItemKind.MUSIC_ARTIST))
+                        ?: viewModel.navigationManager.navigateTo(com.github.damontecres.wholphin.ui.nav.Destination.MediaItem(itemId = id, type = BaseItemKind.MUSIC_ARTIST))
                 },
                 onClickGoToAlbum = { id ->
                     openAlbumNow?.invoke(id)
-                        ?: viewModel.navigationManager.navigateTo(Destination.MediaItem(itemId = id, type = BaseItemKind.MUSIC_ALBUM))
+                        ?: viewModel.navigationManager.navigateTo(com.github.damontecres.wholphin.ui.nav.Destination.MediaItem(itemId = id, type = BaseItemKind.MUSIC_ALBUM))
                 },
                 navigateTo = { viewModel.navigationManager.navigateTo(it) },
                 onClickPlay = { index, _ -> viewModel.play(false, index) },
