@@ -73,9 +73,11 @@ fun Button(
             focusedDisabledBorder =
                 Border(
                     border =
+                        // IvanaFin: a selected-but-unavailable button (e.g. "No trailers") needs a ring
+                        // you can see from the sofa (round 11: the 20% outline was invisible)
                         BorderStroke(
-                            width = 1.5.dp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.2f),
+                            width = 2.dp,
+                            color = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.85f),
                         ),
                     shape = CircleShape,
                 ),

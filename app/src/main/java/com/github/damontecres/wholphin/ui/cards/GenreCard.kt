@@ -108,8 +108,9 @@ fun GenreCard(
             ) {
                 Text(
                     text = name ?: "",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.titleLarge,
+                    // IvanaFin: white + shadow - the grey label was hard to read on the tinted picture (round 11)
+                    color = Color.White,
+                    style = MaterialTheme.typography.titleLarge.copy(shadow = com.github.damontecres.wholphin.ui.theme.IvfTextShadow),
                     fontWeight = FontWeight.Bold,
                     textAlign = TextAlign.Center,
                     modifier =
