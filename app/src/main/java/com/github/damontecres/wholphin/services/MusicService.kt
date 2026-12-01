@@ -405,6 +405,27 @@ class MusicService
         /**
          * Play this item next after the current, ie add the item as the next index in the queue
          */
+        /**
+         * IvanaFin (round 11): "Play next" on an album/artist/playlist - all its songs go straight after
+         * the current one, in order (playNext() only takes one song: an album became a dead queue entry)
+         */
+        suspend fun playAllNext(list: BlockingList<BaseItem?>) {
+            val preferAc3Surround = preferAc3Surround()
+            val mediaItems =
+                list.indices.mapNotNull { i ->
+                    list.getBlocking(i)?.takeIf { it.type == BaseItemKind.AUDIO }?.let { convert(it, preferAc3Surround) }
+                }
+            if (mediaItems.isEmpty()) return
+            onMain {
+                val wasEmpty = player.mediaItemCount == 0
+                player.addMediaItems(if (wasEmpty) 0 else state.value.currentIndex + 1, mediaItems)
+                if (wasEmpty) {
+                    start()
+                }
+            }
+            updateQueueSize()
+        }
+
         suspend fun playNext(song: BaseItem) {
             val mediaItem = convert(song, preferAc3Surround())
             onMain {

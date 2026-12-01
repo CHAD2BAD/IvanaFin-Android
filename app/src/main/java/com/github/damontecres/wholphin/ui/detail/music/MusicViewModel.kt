@@ -73,8 +73,14 @@ abstract class MusicViewModel(
     }
 
     fun playNext(song: BaseItem) {
-        viewModelScope.launchDefault {
-            musicService.playNext(song)
+        viewModelScope.launchIO {
+            // IvanaFin (round 11): an album/artist/playlist plays all its songs next, not itself
+            when (song.type) {
+                BaseItemKind.MUSIC_ALBUM -> musicService.playAllNext(getPagerForAlbum(api, song.id))
+                BaseItemKind.MUSIC_ARTIST -> musicService.playAllNext(getPagerForArtist(api, song.id))
+                BaseItemKind.PLAYLIST -> musicService.playAllNext(getPagerForPlaylist(api, song.id))
+                else -> musicService.playNext(song)
+            }
         }
     }
 
